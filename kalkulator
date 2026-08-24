@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator dan Kegiatan</title>
+</head>
+<body>
+
+    <!-- Input angka-->
+    <input type="number" id="numbersatu" placeholder="Angka Pertama">
+    <input type="number" id="numberDua" placeholder="Angka Kedua">
+    
+    <button onclick="kalkulatorButton('+')">Tambah (+)</button>
+    <button onclick="kalkulatorButton('*')">Kali (*)</button>
+    
+    <p id="hasilText"></p>
+    <p id="kegiatanText"></p>
+    <p id="kalkulatorStatisText"></p>
+
+    <script>
+        function switchCaseKegiatan(){
+            let activity = "Sekolah";
+            let teks = "";
+            switch (activity) {
+                case "Sekolah":
+                    teks = "Hari Senin Upacara Pukul 06:50 sampai dengan 08:00";
+                    break;
+                case "Lerning":
+                    teks = "Pukul 08:30 sampai dengan 15:00";
+                    break;
+                case "Pulang ke rumah":
+                    teks = "Pukul 15:00";
+                    break;
+            }
+            document.getElementById("kegiatanText").innerText = teks;
+        }
+
+        function kalkulator() {
+            let bilSatu = 2;
+            let bilDua = 2;
+            let pilihOperator = '*'; // Perbaikan typo 'plihOperator'
+            let hasil;
+            
+            // Perbaikan case-sensitivity dari pilihoperator menjadi pilihOperator
+            switch(pilihOperator){ 
+                case '+':
+                    hasil = bilSatu + bilDua;
+                    document.getElementById("kalkulatorStatisText").innerText = "Hasil Penambahan = " + hasil;
+                    break;
+                case '*': // Menambahkan case '*' yang hilang
+                    hasil = bilSatu * bilDua; // Perbaikan logika perkalian
+                    document.getElementById("kalkulatorStatisText").innerText = "Hasil Kali = " + hasil;
+                    break;
+            }
+        }
+
+        function kalkulatorButton(operator){
+            // Perbaikan case-sensitivity id "numbersatu" (S kecil sesuai HTML)
+            let bilSatu = Number(document.getElementById("numbersatu").value);
+            let bilDua = Number(document.getElementById("numberDua").value);
+            let proses = 0;
+
+            switch(operator){
+                case '+':
+                    proses = bilSatu + bilDua;
+                    document.getElementById("hasilText").innerText = 'Hasil penambahan adalah ' + proses;
+                    break;
+                case '*':
+                    proses = bilSatu * bilDua; // Perbaikan logika perkalian
+                    document.getElementById("hasilText").innerText = "Hasil perkalian adalah " + proses;
+                    break;
+            }
+        }
+
+        // Jalankan fungsi otomatis saat halaman dimuat
+        switchCaseKegiatan();
+        kalkulator();
+    </script>
+</body>
+</html>
